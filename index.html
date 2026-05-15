@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What's For Dinner</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+
+   
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+  
+    <nav class="navbar px-4 py-2 d-flex align-items-center justify-content-between sticky-top">
+      <div class="d-flex align-items-center gap-2">
+        <div class="navbar-brand-icon">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <div>
+          <div class="brand-title">What's For Dinner</div>
+          <div class="brand-sub">Your daily meal inspiration</div>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-1">
+        <button class="nav-icon-btn"><i class="fa-solid fa-bookmark"></i></button>
+        <button class="nav-icon-btn"><i class="fa-solid fa-clock"></i></button>
+        <button class="nav-icon-btn"><i class="fa-solid fa-gear"></i></button>
+        <img src="images/avatar-4.jpg" class="avatar ms-1" alt="User avatar" />
+      </div>
+    </nav>
+
+    
+    <div class="container-fluid px-3">
+      <div class="recipe-card row g-0" id="recipe-card">
+
+        
+        <div class="col-md-5 col-lg-4 recipe-img-wrap">
+          <img id="recipe-img" src="" alt="Recipe" />
+
+          
+          <div class="rating-badge">
+            <i class="fa-solid fa-star"></i>
+            <span id="recipe-rating">4.4</span>
+            <span id="recipe-reviews" style="color:#888;font-weight:600;"></span>
+          </div>
+
+          
+          <div class="time-bar">
+            <div class="time-item">
+              <div class="time-icon">
+                <i class="fa-solid fa-clock icon-clock"></i>
+              </div>
+              <div class="label">Prep Time</div>
+              <div class="value" id="prep-time">-</div>
+            </div>
+            <div class="time-item">
+              <div class="time-icon">
+                <i class="fa-solid fa-fire-burner icon-cook"></i>
+              </div>
+              <div class="label">Cook Time</div>
+              <div class="value" id="cook-time">-</div>
+            </div>
+            <div class="time-item">
+              <div class="time-icon">
+                <i class="fa-solid fa-people-group icon-serve"></i>
+              </div>
+              <div class="label">Servings</div>
+              <div class="value" id="servings">-</div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-md-7 col-lg-8 recipe-detail d-flex flex-column">
+
+          
+          <div class="d-flex gap-2 mb-2">
+            <span id="recipe-difficulty" class="tag-easy">Easy</span>
+            <span id="recipe-cuisine" class="tag-cuisine">Mediterranean</span>
+          </div>
+
+          <div class="d-flex align-items-start justify-content-between">
+            <div>
+              <div class="recipe-title" id="recipe-name">Loading...</div>
+              <div class="recipe-subtitle" id="recipe-description">Please wait</div>
+            </div>
+            <div class="d-flex gap-2 ms-3">
+              <button class="action-btn"><i class="fa-solid fa-bookmark"></i></button>
+              <button class="action-btn"><i class="fa-solid fa-share-nodes"></i></button>
+            </div>
+          </div>
+
+          
+          <div class="alert-prep mt-2" id="alert-prep" style="display:none;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+              <div class="alert-prep-title">Extended Preparation Time</div>
+              <div class="alert-prep-text">This recipe requires more than 45 minutes to prepare. Plan accordingly!</div>
+            </div>
+          </div>
+
+          
+          <ul class="nav recipe-tabs mt-3" id="recipeTabs">
+            <li class="nav-item">
+              <button class="nav-link active" data-tab="ingredients">
+                <i class="fa-solid fa-list-check"></i>Ingredients
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-tab="instructions">
+                <i class="fa-solid fa-book-open"></i>Instructions
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-tab="nutrition">
+                <i class="fa-solid fa-chart-pie"></i>Nutrition
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-tab="tips">
+                <i class="fa-solid fa-lightbulb"></i>Chef's Tips
+              </button>
+            </li>
+          </ul>
+
+        
+          <div id="loading" style="display:none;" class="text-center py-4">
+            <div class="spinner-border" role="status"></div>
+            <div class="mt-2 text-muted" style="font-size:0.85rem;">Getting your recipe...</div>
+          </div>
+
+        
+          <div id="tab-ingredients" class="tab-panel scrollable-panel flex-grow-1">
+            <div class="ingredient-box" id="ingredients-list">
+
+              <div class="ingredient-row">
+                <span class="ing-num" id="ing-num-1">1</span>
+                <span class="ing-text" id="ing-text-1">-</span>
+              </div>
+              <div class="ingredient-row">
+                <span class="ing-num" id="ing-num-2">2</span>
+                <span class="ing-text" id="ing-text-2">-</span>
+              </div>
+              <div class="ingredient-row">
+                <span class="ing-num" id="ing-num-3">3</span>
+                <span class="ing-text" id="ing-text-3">-</span>
+              </div>
+              <div class="ingredient-row">
+                <span class="ing-num" id="ing-num-4">4</span>
+                <span class="ing-text" id="ing-text-4">-</span>
+              </div>
+              <div class="ingredient-row">
+                <span class="ing-num" id="ing-num-5">5</span>
+                <span class="ing-text" id="ing-text-5">-</span>
+              </div>
+              <div class="ingredient-row" id="ing-row-6">
+                <span class="ing-num" id="ing-num-6">6</span>
+                <span class="ing-text" id="ing-text-6">-</span>
+              </div>
+              <div class="ingredient-row" id="ing-row-7">
+                <span class="ing-num" id="ing-num-7">7</span>
+                <span class="ing-text" id="ing-text-7">-</span>
+              </div>
+              <div class="ingredient-row" id="ing-row-8" style="display:none;">
+                <span class="ing-num" id="ing-num-8">8</span>
+                <span class="ing-text" id="ing-text-8">-</span>
+              </div>
+              <div class="ingredient-row" id="ing-row-9" style="display:none;">
+                <span class="ing-num" id="ing-num-9">9</span>
+                <span class="ing-text" id="ing-text-9">-</span>
+              </div>
+
+            </div>
+          </div>
+
+          
+          <div id="tab-instructions" class="tab-panel scrollable-panel flex-grow-1" style="display:none;">
+            <div id="instructions-list">
+
+              <div class="step-row">
+                <span class="step-num">1</span>
+                <span class="step-text" id="step-text-1">-</span>
+              </div>
+              <div class="step-row">
+                <span class="step-num">2</span>
+                <span class="step-text" id="step-text-2">-</span>
+              </div>
+              <div class="step-row">
+                <span class="step-num">3</span>
+                <span class="step-text" id="step-text-3">-</span>
+              </div>
+              <div class="step-row">
+                <span class="step-num">4</span>
+                <span class="step-text" id="step-text-4">-</span>
+              </div>
+              <div class="step-row">
+                <span class="step-num">5</span>
+                <span class="step-text" id="step-text-5">-</span>
+              </div>
+              <div class="step-row" id="step-row-6" style="display:none;">
+                <span class="step-num">6</span>
+                <span class="step-text" id="step-text-6">-</span>
+              </div>
+              <div class="step-row" id="step-row-7" style="display:none;">
+                <span class="step-num">7</span>
+                <span class="step-text" id="step-text-7">-</span>
+              </div>
+              <div class="step-row" id="step-row-8" style="display:none;">
+                <span class="step-num">8</span>
+                <span class="step-text" id="step-text-8">-</span>
+              </div>
+
+            </div>
+          </div>
+
+          
+          <div id="tab-nutrition" class="tab-panel flex-grow-1" style="display:none;">
+            <div class="nutrition-grid" id="nutrition-grid">
+
+              <div class="nut-card">
+                <div class="nut-icon cal"><i class="fa-solid fa-fire"></i></div>
+                <div>
+                  <div class="nut-label">Calories</div>
+                  <div class="nut-value" id="nut-calories">-</div>
+                </div>
+              </div>
+
+              <div class="nut-card">
+                <div class="nut-icon pro"><i class="fa-solid fa-dumbbell"></i></div>
+                <div>
+                  <div class="nut-label">Protein</div>
+                  <div class="nut-value" id="nut-protein">-</div>
+                </div>
+              </div>
+
+              <div class="nut-card">
+                <div class="nut-icon carb"><i class="fa-solid fa-wheat-awn"></i></div>
+                <div>
+                  <div class="nut-label">Carbohydrates</div>
+                  <div class="nut-value" id="nut-carbs">-</div>
+                </div>
+              </div>
+
+              <div class="nut-card">
+                <div class="nut-icon fat"><i class="fa-solid fa-droplet"></i></div>
+                <div>
+                  <div class="nut-label">Fat</div>
+                  <div class="nut-value" id="nut-fat">-</div>
+                </div>
+              </div>
+
+              <div class="nut-card">
+                <div class="nut-icon fib"><i class="fa-solid fa-leaf"></i></div>
+                <div>
+                  <div class="nut-label">Fiber</div>
+                  <div class="nut-value" id="nut-fiber">-</div>
+                </div>
+              </div>
+
+              <div class="nut-card">
+                <div class="nut-icon sod"><i class="fa-solid fa-cubes-stacked"></i></div>
+                <div>
+                  <div class="nut-label">Sodium</div>
+                  <div class="nut-value" id="nut-sodium">-</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          
+          <div id="tab-tips" class="tab-panel flex-grow-1" style="display:none;">
+            <div id="tips-list">
+
+              <div class="tip-card">
+                <span class="tip-icon"><i class="fa-solid fa-circle-check"></i></span>
+                <span class="tip-text" id="tip-text-1">-</span>
+              </div>
+              <div class="tip-card">
+                <span class="tip-icon"><i class="fa-solid fa-circle-check"></i></span>
+                <span class="tip-text" id="tip-text-2">-</span>
+              </div>
+              <div class="tip-card">
+                <span class="tip-icon"><i class="fa-solid fa-circle-check"></i></span>
+                <span class="tip-text" id="tip-text-3">-</span>
+              </div>
+              <div class="tip-card">
+                <span class="tip-icon"><i class="fa-solid fa-circle-check"></i></span>
+                <span class="tip-text" id="tip-text-4">-</span>
+              </div>
+
+            </div>
+          </div>
+
+          
+          <div class="mt-auto pt-3">
+            <button class="btn-try" onclick="loadRandomMeal()">
+              <i class="fa-solid fa-repeat"></i> Try Another Recipe
+            </button>
+          </div>
+
+        </div>
+        
+      </div>
+      
+    </div>
+
+    
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+  
+    <script src="script.js"></script>
+
+  </body>
+</html>
